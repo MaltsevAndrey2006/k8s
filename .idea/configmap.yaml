@@ -1,0 +1,41 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: microservices
+data:
+  SPRING_PROFILES_ACTIVE: "docker"
+
+  API_GATEWAY_PORT: "8085"
+
+  USER_SERVICE_PORT: "8080"
+  USER_DB_HOST: "user-db"
+  USER_DB_PORT: "5432"
+  USER_DB_NAME: "userdb"
+  REDIS_HOST: "redis"
+  REDIS_PORT: "6379"
+
+  ORDER_SERVICE_PORT: "8083"
+  ORDER_DB_HOST: "order-db"
+  ORDER_DB_PORT: "5432"
+  ORDER_DB_NAME: "orderdb"
+
+  AUTH_SERVICE_PORT: "8081"
+  AUTH_DB_HOST: "auth-db"
+  AUTH_DB_PORT: "5432"
+  AUTH_DB_NAME: "authdb"
+
+  PAYMENT_SERVICE_PORT: "8090"
+  PAYMENT_DB_HOST: "payment-db"
+  PAYMENT_DB_PORT: "5432"
+  PAYMENT_DB_NAME: "paymentdb"
+
+  KAFKA_BOOTSTRAP_SERVERS: "kafka:9092"
+  KAFKA_TOPIC_ORDER: "order-events"
+  KAFKA_TOPIC_PAYMENT: "payment-events"
+  KAFKA_TOPIC_USER: "user-events"
+
+  USER_SERVICE_URL: "http://user-service:8080"
+  ORDER_SERVICE_URL: "http://order-service:8083"
+  AUTH_SERVICE_URL: "http://auth-service:8081"
+  PAYMENT_SERVICE_URL: "http://payment-service:8090"
